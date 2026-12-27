@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getPathMatch } from "next/dist/shared/lib/router/utils/path-match";
 import type { NextConfig } from "next";
-import nextConfig from "../next.config.ts";
+import nextConfig from "../next.config";
 
 type ConfiguredHeaderRule = Awaited<ReturnType<NonNullable<NextConfig["headers"]>>>[number];
 type ConfiguredHeader = ConfiguredHeaderRule["headers"][number];
