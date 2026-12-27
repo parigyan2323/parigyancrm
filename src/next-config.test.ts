@@ -1,13 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { getPathMatch } from "next/dist/shared/lib/router/utils/path-match";
+import type { NextConfig } from "next";
 import nextConfig from "../next.config";
+
+type ConfiguredHeaderRule = Awaited<ReturnType<NonNullable<NextConfig["headers"]>>>[number];
+type ConfiguredHeader = ConfiguredHeaderRule["headers"][number];
 
 async function cacheControlFor(pathname: string) {
   const rules = (await nextConfig.headers?.()) ?? [];
   const values = rules
-    .filter((rule) => getPathMatch(rule.source, { strict: true })(pathname))
+    .filter((rule: ConfiguredHeaderRule) => getPathMatch(rule.source, { strict: true })(pathname))
     .flatMap((rule) => rule.headers)
-    .filter((header) => header.key.toLowerCase() === "cache-control")
+    .filter((header: ConfiguredHeader) => header.key.toLowerCase() === "cache-control")
     .map((header) => header.value);
   return values.at(-1);
 }
